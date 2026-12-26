@@ -1,0 +1,18 @@
+# Local database credentials and configuration
+.env
+.env.*
+!.env.example
+database.properties
+db.properties
+
+# Java / NetBeans build output
+/build/
+/dist/
+/nbproject/private/
+*.class
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
