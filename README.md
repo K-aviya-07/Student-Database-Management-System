@@ -100,7 +100,7 @@ The repository includes `.env.example` as a template only; Java does not automat
 
 ## 🔐 Credential safety
 
-If a real database password was previously committed to this public repository, changing the source code does not erase it from older Git commits or existing clones. **Rotate that Oracle password immediately**, then use only the new password in your local environment. Consider rewriting repository history to remove the old value if it must no longer be accessible from Git history.
+The current source code does not contain a hardcoded database username or password. Database credentials are read from local environment variables, and the example configuration contains placeholders only. The previously exposed Oracle password has been rotated; never reuse it. Please note that the earlier value may still exist in older Git commits and existing clones because repository history has not been rewritten. Treat historical copies as sensitive and do not share or reuse the old credential.
 
 ## 📁 Project structure
 
