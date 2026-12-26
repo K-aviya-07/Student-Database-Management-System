@@ -1,10 +1,12 @@
 <div align="center">
 
-![Student Database Management System](https://capsule-render.vercel.app/api?type=waving&color=0:141e30,50:243b55,100:517fa4&height=210&section=header&text=Student%20Database&fontSize=46&fontColor=ffffff&fontAlignY=36&desc=Simple%20records.%20Organized%20management.&descAlignY=58&descSize=17)
+<img src="docs/images/app-icon.svg" width="104" alt="Student Database app icon" />
 
-### A desktop application for managing student records.
+# Student Database Management System
 
-Add, search, update, and delete student information through a Java Swing interface connected to Oracle Database using JDBC.
+### Student information, organized in one desktop workspace.
+
+A Java Swing application for creating, finding, editing and deleting student records through a JDBC connection to Oracle Database.
 
 ![Java](https://img.shields.io/badge/Java-Swing-orange?logo=openjdk&logoColor=white)
 ![Database](https://img.shields.io/badge/Database-Oracle-F80000?logo=oracle&logoColor=white)
@@ -13,45 +15,45 @@ Add, search, update, and delete student information through a Java Swing interfa
 
 </div>
 
+![Student Database feature showcase — designed illustration, not a live application screenshot](docs/images/readme-showcase.svg)
+
+<p align="center"><sub>Product illustration based on the student form and database operations implemented in this repository.</sub></p>
+
 ---
 
-## ✨ Features
+## ✨ Core features
 
-| Feature | What it does |
+| Feature | Description |
 | --- | --- |
-| Add student | Create a student record. |
-| Search student | Find an existing record. |
-| Update student | Edit saved student details. |
-| Delete student | Remove a student record. |
-| Clear fields | Reset the form for a fresh entry. |
-| Input validation | Validate entered information. |
+| **Add student** | Insert a student record with ID, name and department. |
+| **Search student** | Find a record using the student ID. |
+| **Update student** | Modify a student's name and department. |
+| **Delete student** | Remove a record using its ID. |
+| **Input validation** | Check required fields and ensure the ID is numeric. |
+| **Clear form** | Reset the fields for the next operation. |
+| **Oracle connectivity** | Execute database operations through JDBC prepared statements. |
 
-## 🔄 Workflow
+## 🔄 Typical workflow
 
-```mermaid
-flowchart TD
- A[Open application] --> B[Enter student details]
- B --> C{Choose operation}
- C -->|Add| D[Insert student]
- C -->|Search| E[Find student]
- C -->|Update| F[Modify student]
- C -->|Delete| G[Remove student]
- D --> H[(Oracle Database)]
- E --> H
- F --> H
- G --> H
-```
+1. Start the application and connect to the configured Oracle database.
+2. Enter a student ID, name and department.
+3. Choose **Add** to insert a record.
+4. Enter an ID and choose **Search** to find an existing student.
+5. Edit the details and choose **Update**, or choose **Delete** to remove the record.
+6. Use **Clear** to reset the form.
 
-## 🧰 Tech stack
+## 🧰 Technology
 
-- **Java Swing** — graphical user interface
-- **JDBC** — Java database connectivity
+- **Java** — application logic
+- **Java Swing** — desktop graphical interface
+- **JDBC** — database connectivity
 - **Oracle Database** — student record storage
+- **PreparedStatement** — parameterized SQL operations
 - **NetBeans IDE** — recommended development environment
 
 ## 🗄️ Database setup
 
-Create the student table in Oracle Database:
+Create the table expected by the application:
 
 ```sql
 CREATE TABLE STUDENTS (
@@ -61,18 +63,46 @@ CREATE TABLE STUDENTS (
 );
 ```
 
-Configure the JDBC URL and credentials for your Oracle installation. Keep credentials out of source control and ensure the Oracle JDBC driver is available to the project.
+Configure the Oracle JDBC connection for your own environment:
+
+- JDBC URL (example): `jdbc:oracle:thin:@localhost:1521:XE`
+- Oracle username: your database user
+- Oracle password: your database password
+- Ensure the matching Oracle JDBC driver is on the project classpath.
+
+**Security note:** Do not commit real database credentials. The current connection class contains local connection details; replace them with your own configuration and keep passwords out of source control before sharing or deploying the project.
 
 ## 🚀 Run locally
 
 1. Install a compatible JDK and Oracle Database.
-2. Open the project in NetBeans IDE.
-3. Add/configure the Oracle JDBC driver.
-4. Configure the database connection.
-5. Build and run the Java Swing application.
+2. Clone this repository:
+
+   ```bash
+   git clone https://github.com/K-aviya-07/Student-Database-Management-System.git
+   ```
+
+3. Open the project in NetBeans.
+4. Add the Oracle JDBC driver to the project libraries.
+5. Configure the connection in `src/studentdbms/DBConnection.java` using your local database settings.
+6. Create the `STUDENTS` table.
+7. Build and run `studentdbms.MainFrame`.
+
+## 📁 Project structure
+
+```text
+.
+├── src/studentdbms/
+│   ├── DBConnection.java
+│   ├── MainFrame.java
+│   └── Student.java
+├── docs/images/
+│   ├── app-icon.svg
+│   └── readme-showcase.svg
+└── README.md
+```
 
 ## 👩‍💻 Author
 
 **Kaviya Dharshini C**
 
-<div align="center">Built with Java ☕ · Powered by Oracle</div>
+<div align="center">Built with Java ☕ and Oracle Database</div>
