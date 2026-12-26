@@ -63,14 +63,25 @@ CREATE TABLE STUDENTS (
 );
 ```
 
-Configure the Oracle JDBC connection for your own environment:
+### Configure credentials safely
 
-- JDBC URL (example): `jdbc:oracle:thin:@localhost:1521:XE`
-- Oracle username: your database user
-- Oracle password: your database password
-- Ensure the matching Oracle JDBC driver is on the project classpath.
+Database credentials are **not stored in the Java source code**. `DBConnection.java` reads these environment variables:
 
-**Security note:** Do not commit real database credentials. The current connection class contains local connection details; replace them with your own configuration and keep passwords out of source control before sharing or deploying the project.
+- `STUDENT_DB_URL` — defaults to `jdbc:oracle:thin:@localhost:1521:XE`
+- `STUDENT_DB_USERNAME` — your Oracle username
+- `STUDENT_DB_PASSWORD` — your Oracle password
+
+On Windows PowerShell, set them for the current terminal before launching NetBeans from that terminal:
+
+```powershell
+$env:STUDENT_DB_URL = "jdbc:oracle:thin:@localhost:1521:XE"
+$env:STUDENT_DB_USERNAME = "your_oracle_username"
+$env:STUDENT_DB_PASSWORD = "your_local_password"
+```
+
+Alternatively, configure the same variables in your IDE's Run Configuration. Replace the example values with your own local database credentials. Never commit a real `.env` file or password.
+
+The repository includes `.env.example` as a template only; Java does not automatically load that file.
 
 ## 🚀 Run locally
 
@@ -83,9 +94,13 @@ Configure the Oracle JDBC connection for your own environment:
 
 3. Open the project in NetBeans.
 4. Add the Oracle JDBC driver to the project libraries.
-5. Configure the connection in `src/studentdbms/DBConnection.java` using your local database settings.
+5. Set the three environment variables above.
 6. Create the `STUDENTS` table.
 7. Build and run `studentdbms.MainFrame`.
+
+## 🔐 Credential safety
+
+If a real database password was previously committed to this public repository, changing the source code does not erase it from older Git commits or existing clones. **Rotate that Oracle password immediately**, then use only the new password in your local environment. Consider rewriting repository history to remove the old value if it must no longer be accessible from Git history.
 
 ## 📁 Project structure
 
@@ -98,6 +113,8 @@ Configure the Oracle JDBC connection for your own environment:
 ├── docs/images/
 │   ├── app-icon.svg
 │   └── readme-showcase.svg
+├── .env.example
+├── .gitignore
 └── README.md
 ```
 
